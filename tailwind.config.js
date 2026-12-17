@@ -30,6 +30,14 @@ module.exports = {
           900: "#1c3b4e",
           950: "#0e2533",
         },
+        // Los colores del logo. El rojo es el de las acciones principales
+        // (cotizar, contactar): ata el sitio con la marca, que antes solo
+        // aparecía en el logo.
+        marca: {
+          rojo: "#d3312a",
+          "rojo-oscuro": "#b5251f",
+          verde: "#6dbe45",
+        },
         accent: {
           400: "#34d399",
           500: "#10b981",

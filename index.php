@@ -19,22 +19,30 @@ require __DIR__ . '/includes/header.php';
 <style>
   .hero-video{position:relative;background:#fff;overflow:hidden}
   .hero-video video,.hero-video img{display:block;width:100%;height:auto;aspect-ratio:1920/750}
-  .hero-video__cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;padding:1.25rem 1rem 1.5rem;background:#fff}
+  .hero-video__cta{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:1.25rem 1rem 1.75rem;background:#fff;text-align:center}
+  .hero-video__titulo{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;line-height:1.15;color:#0e2533;font-size:1.35rem;max-width:30rem;letter-spacing:-.01em}
+  .hero-video__titulo span{color:#d3312a}
+  .hero-video__botones{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
   @media (min-width:768px){
-    .hero-video__cta{position:absolute;left:14.5%;top:68%;padding:0;background:none;justify-content:flex-start}
+    .hero-video__cta{position:absolute;left:14.5%;top:67%;padding:0;background:none;align-items:flex-start;text-align:left;gap:.85rem}
+    .hero-video__titulo{font-size:clamp(1rem,1.3vw,1.4rem);max-width:40vw}
+    .hero-video__botones{justify-content:flex-start}
   }
   .hero-video .hero-video__poster{display:none}
   @media (prefers-reduced-motion:reduce){.hero-video video{display:none}.hero-video .hero-video__poster{display:block}}
 </style>
 <section class="hero-video">
-  <h1 class="sr-only">Marple Chile · Plastic Solution — envases plásticos a tu medida</h1>
+
   <video autoplay muted loop playsinline preload="auto" poster="assets/img/banner-inicio.jpg" aria-hidden="true">
     <source src="assets/img/banner-inicio.mp4" type="video/mp4">
   </video>
   <img class="hero-video__poster" src="assets/img/banner-inicio.jpg" width="1920" height="750" alt="">
   <div class="hero-video__cta">
-    <a href="contacto.php" class="btn-primary">Solicitar cotización <?= marple_icon('arrow', 'h-4 w-4') ?></a>
-    <a href="servicios.php" class="btn-light">Ver servicios</a>
+    <h1 class="hero-video__titulo">Envases plásticos <span>a tu medida</span> para la industria alimentaria</h1>
+    <div class="hero-video__botones">
+      <a href="contacto.php" class="btn-primary">Solicitar cotización <?= marple_icon('arrow', 'h-4 w-4') ?></a>
+      <a href="servicios.php" class="btn-light">Ver servicios</a>
+    </div>
   </div>
 </section>
 
@@ -197,8 +205,8 @@ require __DIR__ . '/includes/header.php';
       </div>
 
       <div class="grid gap-5 sm:grid-cols-2">
-        <?php foreach ($data['values'] as $v): ?>
-          <div class="card reveal">
+        <?php $nv = count($data['values']); foreach ($data['values'] as $i => $v): ?>
+          <div class="card reveal<?= ($nv % 2 === 1 && $i === $nv - 1) ? ' sm:col-span-2' : '' ?>">
             <span class="grid h-11 w-11 place-items-center rounded-xl bg-accent-500/10 text-accent-600"><?= marple_icon($v['icon'], 'h-6 w-6') ?></span>
             <h3 class="mt-4 text-base font-bold"><?= $v['title'] ?></h3>
             <p class="mt-2 text-sm leading-relaxed text-brand-800/70"><?= $v['desc'] ?></p>
@@ -236,7 +244,7 @@ $faqs = [
             <svg class="faq-chevron h-5 w-5 shrink-0 text-brand-500 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
           </button>
           <div class="faq-panel">
-            <div class="min-h-0 overflow-hidden px-6 pb-6 text-sm leading-relaxed text-brand-800/75"><?= $f['a'] ?></div>
+            <div><p class="px-6 pb-6 text-sm leading-relaxed text-brand-800/75"><?= $f['a'] ?></p></div>
           </div>
         </div>
       <?php endforeach; ?>

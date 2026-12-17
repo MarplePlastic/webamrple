@@ -8,8 +8,10 @@ require_once __DIR__ . '/img.php';
 ?>
 <section class="relative overflow-hidden bg-brand-950">
   <?php if (!empty($ph_img)): ?>
-    <img src="<?= img_src($ph_img) ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-40">
-    <div class="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/85 to-brand-900/50"></div>
+    <img src="<?= img_src($ph_img) ?>" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-90">
+    <?php /* Oscuro solo donde va el texto (izquierda); a la derecha la foto
+             se ve. Antes la tapaba entera y el encabezado parecía un bloque negro. */ ?>
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/80 to-brand-950/10"></div>
   <?php endif; ?>
   <div class="container-page relative py-16 lg:py-24">
     <?php if (!empty($ph_eyebrow)): ?>

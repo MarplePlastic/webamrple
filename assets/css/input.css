@@ -28,7 +28,8 @@
            focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
   }
   .btn-primary {
-    @apply btn bg-brand-600 text-white shadow-card hover:bg-brand-700 hover:shadow-card-hover;
+    @apply btn bg-marca-rojo text-white shadow-card hover:bg-marca-rojo-oscuro hover:shadow-card-hover
+           focus-visible:ring-marca-rojo;
   }
   .btn-light {
     @apply btn bg-white text-brand-700 ring-1 ring-inset ring-brand-100 hover:ring-brand-300 hover:text-brand-900;
@@ -97,6 +98,9 @@
   /* Acordeón de FAQ */
   .faq-panel {
     @apply grid grid-rows-[0fr] transition-all duration-300 ease-out;
+  }
+  .faq-panel > div {
+    @apply min-h-0 overflow-hidden;
   }
   .faq-item.open .faq-panel {
     @apply grid-rows-[1fr];

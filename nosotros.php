@@ -54,8 +54,9 @@ require __DIR__ . '/includes/page-header.php';
       <p class="mt-4 text-brand-800/70">Cada decisión que tomamos parte desde estos pilares.</p>
     </div>
     <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <?php foreach ($data['values'] as $v): ?>
-        <div class="card card-hover reveal">
+      <?php $nv = count($data['values']); foreach ($data['values'] as $i => $v): ?>
+        <?php // Siete en filas de tres: el último no queda solo, se centra a lo ancho. ?>
+        <div class="card card-hover reveal<?= ($i === $nv - 1 && $nv % 3 === 1) ? ' sm:col-span-2 lg:col-span-1 lg:col-start-2' : '' ?>">
           <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600"><?= marple_icon($v['icon'], 'h-6 w-6') ?></span>
           <h3 class="mt-5 text-lg font-bold"><?= $v['title'] ?></h3>
           <p class="mt-2 text-sm leading-relaxed text-brand-800/70"><?= $v['desc'] ?></p>
